@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inner Voice Coach Pilot • Research Console</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Research console</p>
+        <h1>Study design and session logs</h1>
+        <p class="subtitle">Feasibility and acceptability pilot for a bounded voice-first self-compassion micro-skill coach targeting internalized stigma.</p>
+      </div>
+      <div class="top-actions">
+        <a class="secondary linklike" href="/">Open participant view</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel sidebar">
+        <section>
+          <h2>Pilot shape</h2>
+          <div class="theory-box">
+            <div><strong>Type:</strong> single-arm feasibility and acceptability pilot</div>
+            <div><strong>Cadence:</strong> 2–4 weeks of brief daily or near-daily use</div>
+            <div><strong>Context:</strong> adults with lived experience of mental health-related self-stigma or shame-linked self-judgment</div>
+            <div><strong>Claim:</strong> feasibility, acceptability, mechanism-oriented usability</div>
+          </div>
+        </section>
+        <section>
+          <h3>Measures</h3>
+          <div class="theory-box">
+            <div><strong>Implementation:</strong> AIM, IAM, FIM</div>
+            <div><strong>Usability:</strong> SUS</div>
+            <div><strong>Target mechanisms:</strong> ISMI-10, SCS-SF</div>
+            <div><strong>Behavioral:</strong> sessions, completion, edits saved, voice use, time on task</div>
+            <div><strong>Qualitative:</strong> clarity, felt helpfulness, nonjudgmental tone, failure modes</div>
+          </div>
+        </section>
+      </aside>
+
+      <main class="panel main-panel">
+        <div class="main-head">
+          <div>
+            <p class="eyebrow">Participant flow</p>
+            <h2>What a study session looks like</h2>
+            <p class="muted">Onboarding and baseline → guided daily path or selected lab → wrap ratings → local export or study upload handled outside this demo.</p>
+          </div>
+        </div>
+
+        <section class="map-card">
+          <table class="map-table">
+            <thead><tr><th>Module</th><th>What the participant does</th><th>What gets logged</th></tr></thead>
+            <tbody>
+              <tr><td>Psychoeducation Bite</td><td>Learn the stigma chain and answer 1 micro-quiz item</td><td>choice, correctness, latency</td></tr>
+              <tr><td>Mindful Noticing Mini</td><td>Enter trigger, harsh line, emotion</td><td>text length, emotion, completion</td></tr>
+              <tr><td>Kind Line Studio</td><td>Generate and save one kind-and-true line</td><td>provider mode, option chosen, edit length</td></tr>
+              <tr><td>Reframe Lab</td><td>Review thinking traps and save balanced line</td><td>distortions, edit length, completion</td></tr>
+              <tr><td>Common Humanity Stories</td><td>Save one shared-human takeaway</td><td>story accepted, takeaway length</td></tr>
+              <tr><td>Values Compass</td><td>Choose value area and save if-then plan</td><td>value area, plan saved, backup saved</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="map-card" style="margin-top:16px;">
+          <div class="main-head">
+            <div>
+              <p class="eyebrow">Local browser logs</p>
+              <h2>Session summary</h2>
+            </div>
+            <div class="button-stack compact inline">
+              <button id="refreshBtn" class="secondary small">Refresh</button>
+              <button id="downloadAllBtn" class="secondary small">Download all sessions</button>
+            </div>
+          </div>
+          <div id="summaryGrid" class="metrics"></div>
+          <div id="sessionsTable"></div>
+        </section>
+      </main>
+
+      <aside class="panel journal-panel">
+        <section>
+          <h2>Boundary notes</h2>
+          <div class="theory-box">
+            <div>Not therapy, diagnosis, or crisis care.</div>
+            <div>No raw audio stored by default.</div>
+            <div>Pseudonymous local logs and export-first workflow.</div>
+            <div>Generation is bounded to selected modules rather than open-ended conversation.</div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <script src="/research.js" type="module"></script>
+</body>
+</html>

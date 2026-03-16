@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inner Voice Coach Pilot</title>
+  <meta name="description" content="A bounded voice-first micro-skill coach for interrupting internalized stigma." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Theory-bounded micro-skill coach</p>
+        <h1>Inner Voice Coach Pilot</h1>
+        <p class="subtitle">A bounded digital intervention for practicing self-compassion skills that interrupt internalized stigma through short, auditable steps.</p>
+      </div>
+      <div class="top-actions">
+        <span id="backendPill" class="pill">Loading backend…</span>
+        <label class="toggle"><input id="speakToggle" type="checkbox" checked /> Coach speaks</label>
+        <label class="toggle"><input id="shortToggle" type="checkbox" /> Short replies</label>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel sidebar">
+        <section>
+          <h2>Today’s structure</h2>
+          <p class="muted">Hub → Guided Daily Path or single Skill Lab → Journal → Export log</p>
+          <div class="button-stack">
+            <button id="startGuidedBtn" class="primary">Start guided daily path</button>
+            <button id="openLabsBtn" class="secondary">Open skill labs</button>
+            <button id="newSessionBtn" class="secondary">Start new session</button>
+          </div>
+        </section>
+
+        <section>
+          <h3>Reply preferences</h3>
+          <p class="muted">These guide generation in the reflective modules. They do not change the theory path.</p>
+          <label class="field-label small-margin" for="languageSelect">Reply language</label>
+          <select id="languageSelect" class="select-input"></select>
+          <label class="field-label" for="toneSelect">Reply style</label>
+          <select id="toneSelect" class="select-input"></select>
+          <label class="field-label" for="contextNoteInput">Optional context note</label>
+          <textarea id="contextNoteInput" rows="4" class="big-text" placeholder="Optional: anything about language, family, work, faith, culture, or context that should shape how the coach phrases replies."></textarea>
+          <button id="savePrefsBtn" class="secondary block">Save preferences</button>
+        </section>
+
+        <section>
+          <h3>Why this sequence</h3>
+          <div id="corriganChain" class="chain"></div>
+          <div class="theory-box">
+            <div><strong>Corrigan:</strong> awareness → agreement → application → harm</div>
+            <div><strong>Neff:</strong> mindfulness, self-kindness, common humanity</div>
+            <div><strong>NECT:</strong> psychoeducation, restructuring, narrative shift, action</div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Quest Book</h3>
+          <div id="moduleList" class="module-list"></div>
+        </section>
+      </aside>
+
+      <main class="panel main-panel">
+        <div class="main-head">
+          <div>
+            <p class="eyebrow">Participant view</p>
+            <h2 id="stageTitle">Welcome</h2>
+            <p id="stageSubtitle" class="muted">Choose the guided path or open an individual skill lab.</p>
+          </div>
+          <div class="main-head-actions">
+            <button id="whyBtn" class="secondary small">Why this module</button>
+            <button id="nextBtn" class="primary small hidden">Next</button>
+          </div>
+        </div>
+
+        <div id="coachBubble" class="coach-bubble">Hi. This is a bounded coach for short skill practice, not therapy. You can use voice or text, and the generation stays inside selected modules.</div>
+
+        <div class="input-row">
+          <button id="micBtn" class="icon-button" title="Dictate if supported">🎙️</button>
+          <input id="quickInput" class="text-input" placeholder="Type here when a step asks for input" />
+          <button id="sendBtn" class="primary">Use input</button>
+        </div>
+
+        <div id="contentArea" class="content-area"></div>
+      </main>
+
+      <aside class="panel journal-panel">
+        <section>
+          <h2>Journal</h2>
+          <p class="muted">Saved lines from today’s session.</p>
+          <div id="journalEntries" class="journal-entries"></div>
+        </section>
+
+        <section>
+          <h3>Research logger</h3>
+          <div class="metrics">
+            <div class="metric"><span>Mode</span><strong id="metricMode">Idle</strong></div>
+            <div class="metric"><span>Stage</span><strong id="metricStage">—</strong></div>
+            <div class="metric"><span>Elapsed</span><strong id="metricElapsed">0:00</strong></div>
+            <div class="metric"><span>Events</span><strong id="metricEvents">0</strong></div>
+          </div>
+          <div class="logger-note">Logs include module start/end, timing, choices, text length, voice usage, preference settings, and wrap ratings. No raw audio is stored by default.</div>
+          <div class="button-stack compact">
+            <button id="exportJsonBtn" class="secondary">Export JSON</button>
+            <button id="exportCsvBtn" class="secondary">Export CSV</button>
+            <a class="secondary linklike" href="/research.html" target="_blank" rel="noopener">Open research console</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

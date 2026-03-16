@@ -1,0 +1,14 @@
+{
+  "name": "inner-voice-coach-pilot",
+  "version": "0.2.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "local": "node server.mjs",
+    "dev": "wrangler pages dev public --compatibility-date=2026-03-16 --ai AI",
+    "deploy": "wrangler pages deploy public"
+  },
+  "devDependencies": {
+    "wrangler": "^4.71.0"
+  }
+}
